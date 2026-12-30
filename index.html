@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>跨年習俗電子書</title>
+<meta name="claude:search" content="A newspaper-style reading page about New Year's Eve customs in fourteen countries, written in simple English for junior-high learners, under a colorful illustration of fireworks at Taipei 101. Each country is a full-color story card with the picture beside the text, tappable red vocabulary words with Chinese meanings and pronunciation, and a Challenge Time side to flip and answer. It reads like an illustrated e-newspaper or class reader.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:dark;--night:#121a2b;--paper:#f3ede1;--ink:#1c1a17;--soft:#5a5248;--blue:#004aad;--red:#992e2e;--gold:#f4c14d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--night);color:#f3efe6;font:17px/1.6 "Source Serif 4","Noto Sans TC",Georgia,serif;overflow-x:clip}
+h1,h2{font-family:Oswald,"Noto Sans TC",sans-serif;line-height:1.05;margin:0}
+.tc{font-family:"Noto Sans TC",sans-serif}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+html{scroll-padding-top:70px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;min-height:min(88vh,820px);display:flex;align-items:flex-end;padding:clamp(28px,6vw,72px) max(16px,calc((100vw - 1240px)/2));background:#0d1424 url(imgc/taipei101-hero.webp) center 30%/cover no-repeat;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0b1222e6 0%,#0b122299 38%,#0b122200 66%),linear-gradient(0deg,var(--night) 0%,#12182b00 24%)}
+#fw{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .t{position:relative;max-width:560px}
+.kicker{font:500 15px Oswald,sans-serif;letter-spacing:.04em;color:#d9d2c3;display:flex;gap:18px;border-block:3px double #ffffff66;padding:6px 0;margin-bottom:20px;width:fit-content}
+.hero h1{font-size:clamp(44px,7vw,92px);text-transform:uppercase;text-shadow:0 4px 24px #0008}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero p{font-size:clamp(18px,2.2vw,26px);margin:14px 0 0;text-shadow:0 2px 12px #000a}
+.hero small{display:block;margin-top:16px;color:#f3efe6;font-size:clamp(19px,2.6vw,28px);font-weight:600;line-height:1.35;text-shadow:0 2px 14px #000c}
+</style>
+<header class="hero" id="top">
+  <canvas id="fw"></canvas>
+  <div class="t">
+    <h1>New Year's Eve <em>Around</em> the World</h1>
+    <small>Let's see how people in each country spend this special day !</small>
+  </div>
+</header>
+
+
+
+<style>
+.list{display:grid;gap:clamp(28px,4vw,48px);padding:clamp(24px,4vw,48px) max(10px,calc((100vw - 1240px)/2)) 64px}
+.item{perspective:2400px;opacity:0;transform:translateY(40px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.item.in{opacity:1;transform:none}
+.card{position:relative;display:grid;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.3,.7,.2,1)}
+.card.flipped{transform:rotateY(180deg)}
+.face{grid-area:1/1;backface-visibility:hidden;background:var(--paper);color:var(--ink);border-radius:6px;padding:clamp(12px,2.4vw,30px) clamp(12px,2.8vw,36px) clamp(14px,2.4vw,28px);box-shadow:0 24px 50px #0007;background-image:radial-gradient(#0000000a 1px,transparent 1.2px);background-size:5px 5px;display:flex;flex-direction:column}
+.bk{transform:rotateY(180deg)}
+.face{position:relative;overflow:hidden}
+.ribbon{position:absolute;top:24px;right:-24px;width:120px;transform:rotate(45deg);background:var(--red);color:#fff;text-align:center;font:700 11px/1 Oswald,sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:5px 0;box-shadow:0 3px 8px #0005;z-index:2;pointer-events:none}
+.face.rb .strip{padding-right:62px}
+@media(max-width:600px){.ribbon{top:17px;right:-20px;width:90px;font-size:8px;padding:3px 0}.face.rb .strip{padding-right:40px}}
+.strip{display:flex;justify-content:space-between;gap:10px;font:500 clamp(11px,1.3vw,14px) Oswald,sans-serif;letter-spacing:.06em;text-transform:uppercase;border-bottom:4px double var(--ink);padding-bottom:5px;color:#2c2924}
+.ttl{font-size:clamp(28px,5.6vw,72px);text-transform:uppercase;text-align:center;margin:clamp(8px,1.4vw,14px) 0 2px}
+.ttl b{color:var(--blue)}
+.ttl{margin-bottom:clamp(8px,1.4vw,14px)}
+.ztl{text-align:center;color:var(--soft);margin:0 0 clamp(8px,1.4vw,14px);font-size:clamp(13px,1.5vw,16px)}
+.rule{border-top:4px double var(--ink);margin-bottom:clamp(10px,1.8vw,18px)}
+.grid{display:grid;grid-template-columns:minmax(0,38%) minmax(0,1fr);gap:clamp(10px,2.2vw,28px);align-items:start}
+.fig{margin:0}
+.fig img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border:1px solid #c6a47f;border-radius:2px;transition:transform .5s}
+.fig:hover img{transform:scale(1.02) rotate(-.5deg)}
+.fig figcaption{font-style:italic;font-size:clamp(13px,1.6vw,17px);line-height:1.35;color:#4a443b;margin-top:6px}
+.txt p{margin:0 0 .7em;font-weight:700;font-size:clamp(17px,2.5vw,28px);line-height:1.42;text-align:justify;hyphens:auto}
+.w{color:var(--red);font-weight:700;background:none;border:0;padding:0;border-bottom:2px dotted #992e2e88;cursor:pointer;font-size:inherit}
+.w:hover{background:#992e2e14}
+.tipbar{margin-top:clamp(10px,1.6vw,16px);background:#3e3233;color:#fff;border-radius:3px;padding:8px 12px;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font-family:"Noto Sans TC",sans-serif;font-size:14px}
+.tipbar b{font-family:Oswald,sans-serif;font-weight:500}
+.chip{background:#ffffff14;border:1px solid #ffffff30;color:#fff;border-radius:999px;padding:3px 10px;font-size:14px;min-height:32px}
+.chip i{font-style:normal;opacity:.7;margin:0 3px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;margin-top:12px}
+.btn{border:2px solid var(--ink);background:transparent;color:var(--ink);border-radius:999px;padding:8px 18px;font:600 15px "Noto Sans TC",sans-serif;min-height:44px}
+.btn.dark{background:var(--ink);color:var(--paper)}
+.btn.dark:hover{background:var(--blue);border-color:var(--blue)}
+.ch{font-size:clamp(40px,7vw,84px);margin:clamp(10px,2vw,22px) 0 10px}
+.bk{justify-content:center;text-align:center}.bk .strip{position:absolute;top:clamp(12px,2.4vw,30px);left:clamp(12px,2.8vw,36px);right:clamp(12px,2.8vw,36px)}.bk .acts{justify-content:center}.q{font-size:clamp(22px,3.6vw,40px);font-weight:700;line-height:1.3;margin:0}
+.qz{color:var(--soft);margin:6px 0 0;font-size:clamp(14px,1.7vw,18px)}
+.ans{width:100%;flex:1;min-height:150px;margin-top:12px;border:0;padding:6px 4px;font:600 18px/40px "Source Serif 4",serif;color:var(--ink);background:repeating-linear-gradient(transparent 0 39px,#9d907a 39px 40px);resize:none}
+.ans:focus{outline:2px dashed var(--blue);outline-offset:4px}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:12px;font-size:14px;color:#3d372f}
+.ring{width:90px;height:90px;border:2px dashed #7a6e5b;border-radius:50%;display:grid;place-items:center;text-align:center;font-size:12px;color:#7a6e5b;flex:none}
+#pop{position:fixed;z-index:50;background:#1c1a17;color:#fff;border-radius:10px;padding:12px 14px;min-width:180px;box-shadow:0 14px 40px #0007;display:none;font-family:"Noto Sans TC",sans-serif}
+#pop.on{display:block;animation:pop .18s ease-out}
+@keyframes pop{from{transform:translateY(6px);opacity:0}}
+#pop .en{font:700 22px Oswald,sans-serif}
+#pop .pos{color:var(--gold);font-size:13px;margin-left:6px}
+#pop .mean{font-size:19px;margin:2px 0 8px}
+#pop button{background:var(--gold);color:#1a1408;border:0;border-radius:999px;padding:6px 14px;font-weight:700;min-height:36px}
+footer{padding:28px 16px 40px;text-align:center;color:#a9a293;font-size:14px;font-family:"Noto Sans TC",sans-serif}
+@media(max-width:600px){.hero{background-position:68% 30%}.strip span:nth-child(2){display:none}.tipbar{font-size:13px}.chip{font-size:13px;padding:2px 8px}.btn{padding:6px 14px;font-size:14px}.grid{grid-template-columns:minmax(0,40%) minmax(0,1fr)}}
+</style>
+<main class="list" id="list"></main>
+<footer>Happy New Year 2027 !</footer>
+<div id="pop" role="dialog" aria-live="polite"></div>
+
+<script>
+{
+const C = [{"id": "taiwan", "country": "Taiwan", "sub": "Fireworks at Taipei 101", "color": "#992e2e", "cap": "Taipei, Taiwan : People are watching the fireworks at Taipei 101.", "body": ["On New Year’s Eve, many people go to Taipei 101 and watch the fireworks.", "The building opened on December 31, 2004. When it opened, it had fireworks for 35 seconds at midnight, and it became the first very tall building in the world with fireworks.", "Since then, there have been fireworks every year on December 31. Now watching the fireworks at Taipei 101 is a New Year’s Eve tradition in Taiwan !"], "tips": [], "q": "When did Taipei 101 open ?", "ch": false}, {"id": "spain", "country": "Spain", "sub": "12 Grapes at Midnight", "color": "#2a6041", "cap": "Madrid, Spain : People are eating 12 grapes at midnight.", "tips": [["grape", "n.", "葡萄"], ["midnight", "n.", "午夜"], ["will", "aux.", "將會"], ["custom", "n.", "習俗"], ["copied", "v.", "模仿"]], "q": "What does each grape mean to people in Spain ? Why do they need to eat 12 grapes ?", "body": ["In Spain, people eat 12 grapes with the 12 bell rings at midnight. Each grape means one lucky month, so eating all 12 grapes means you will be lucky all year.", "Some people say the custom started in 1909, when farmers had too many grapes, so they turned it into a lucky custom.", "Other people say it started in Madrid in the 1880s, when people wanted to make fun of rich people who copied the French."], "ch": true}, {"id": "denmark", "country": "Denmark", "sub": "Breaking Plates at Doors", "color": "#2a6041", "cap": "Copenhagen, Denmark : People are throwing old plates at a friend’s door.", "tips": [["plate", "n.", "盤子"], ["throw", "v.", "丟"], ["there is / are", "", "有..."], ["broken", "adj.", "破碎的"], ["pile", "n.", "一堆"]], "q": "Why do people in Denmark throw the plates at their friends’ doors ?", "body": ["In Denmark, some people keep old plates all year. On New Year’s Eve, they throw the plates at their friends’ doors. The next morning, there are a lot of broken plates at the door.", "But nobody gets angry ! People believe broken plates take away bad luck, and a big pile of plates shows how many friends care about you."], "ch": true}, {"id": "chile", "country": "Chile", "sub": "New Year’s Eve in the Cemetery", "color": "#ff914d", "cap": "Talca, Chile : Families are spending New Year’s Eve with their loved ones in the cemetery.", "tips": [["spend", "v.", "度過"], ["cemetery", "n.", "墓園"], ["scared", "adj.", "害怕的"], ["pass away", "v.", "過世"], ["climb", "v.", "爬"]], "q": "Why do some families in Chile want to stay in the cemetery on New Year’s Eve ?", "body": ["In Chile, there is a very special New Year’s Eve custom. Some families spend the night in the cemetery, but they are not scared. They just want to stay with family members who passed away.", "Why did it start ? It started when a family climbed into the cemetery at night. They wanted to stay with a family member who passed away not long before. Later, the city allowed everyone to spend New Year’s Eve in the cemetery, and it became a tradition."], "ch": true}, {"id": "japan", "country": "Japan", "sub": "Ringing the Bell 108 Times", "color": "#992e2e", "cap": "Kyoto, Japan : People are ringing the temple bell.", "tips": [["temple", "n.", "寺廟"], ["ring", "v.", "敲響"], ["bell", "n.", "鐘"], ["feeling", "n.", "情緒；感覺"], ["Buddhist", "n.", "佛教徒"]], "q": "Why do people in Japan ring the bell on New Year's Eve ?", "body": ["In Japan, temples ring their bells 108 times on New Year’s Eve. The ringing starts at about 11 p.m., and the 108th ring comes right at midnight.", "Buddhists believe there are 108 bad feelings in our hearts, like anger. Each ring takes one bad feeling away. By ringing the bell, people can start the new year with a clean heart."], "ch": true}, {"id": "india", "country": "India", "sub": "Burning the \"Old Man\"", "color": "#004aad", "cap": "Fort Kochi, India : People are burning a giant doll of an old man.", "tips": [["doll", "n.", "人偶"], ["burn", "v.", "燃燒"], ["cheer", "v.", "歡呼"], ["fresh", "adj.", "全新的"], ["Portuguese", "n.", "葡萄牙文"]], "q": "What does the old man stand for ? What do people do to the doll ?", "body": ["In India, some people make a very big doll of an old man. They call him “Pappanji,” which means “grandfather” in Portuguese.", "At midnight on New Year’s Eve, people burn the doll, and everyone cheers. A new year is like a baby, and an old year is like an old man. So the old man stands for the old year, and when he burns, people say goodbye to the bad things of the year and welcome a fresh start."], "ch": true}, {"id": "finland", "country": "Finland", "sub": "Melting Metal to Guess the Future", "color": "#004aad", "cap": "Helsinki, Finland : A family is guessing the future from the shapes of melted metal.", "tips": [["guess", "v.", "猜"], ["will", "aux.", "將會"], ["melt", "v.", "融化"], ["metal", "n.", "金屬"], ["shape", "n.", "形狀"]], "q": "What do people in Finland do on New Year's Eve ?", "body": ["On New Year’s Eve, people in Finland guess what will happen in the new year ! Families melt a small piece of metal and drop it into cold water. The metal will turn hard right away and become a funny shape.", "Then everyone guesses what the shape means. A ship means you will travel, and a ring means a wedding ! People say it was a game for rich people in Sweden and Finland long ago, and later everyone joined the fun."], "ch": true}, {"id": "brazil", "country": "Brazil", "sub": "Jumping Over Seven Waves", "color": "#00bf63", "cap": "Rio de Janeiro, Brazil : People are jumping over waves to make wishes.", "tips": [["beach", "n.", "海灘"], ["wave", "n.", "浪"], ["wish", "n.", "願望"], ["goddess", "n.", "女神"]], "q": "How do people in Brazil pray to Iemanjá for good luck ?", "body": ["On New Year’s Eve, millions of people in Brazil wear white clothes and go to the beach. Many of them walk into the sea and jump over seven waves. They make a wish every time they jump !", "They must face the sea when they jump, and they can't turn their backs to the sea when they walk back. In Brazil, some people believe a sea goddess named \"Iemanjá\" protects the sea and families. They pray to her and jump over seven waves to start the new year with good luck."], "ch": true}, {"id": "romania", "country": "Romania", "sub": "Bear Dancing from Door to Door", "color": "#0097b2", "cap": "Moldavia, Romania : A “bear” is dancing from door to door.", "tips": [["skin", "n.", "毛皮"], ["from door to door", "phr.", "挨家挨戶"], ["drum", "n.", "鼓"], ["stomp", "v.", "重踏"], ["growl", "v.", "低吼，咆哮"], ["safe", "adj.", "安全的"], ["chase away", "v.", "驅趕"], ["spirit", "n.", "鬼魂"]], "q": "How do the dancing bears chase away bad spirits and bring good luck ?", "body": ["On New Year’s Eve in northeast Romania, young people wear real bear skins and go from door to door. They dance to drums and flutes, and the “bear” stomps on the ground and growls like a real bear !", "Long ago, people believed bears could keep them safe. And the dancing bears bring good luck to every home and chase away bad spirits for the new year."], "ch": true}, {"id": "peru", "country": "Peru", "sub": "Wearing Yellow", "color": "#10bb82", "cap": "Cusco, Peru : People are wearing yellow to welcome the new year.", "tips": [["crop", "n.", "農作物"], ["life", "n.", "生命"], ["harvest", "n.", "豐收"], ["happiness", "n.", "快樂"]], "q": "What does the color yellow bring to people in Peru ?", "body": ["On New Year’s Eve, many people in Peru wear something yellow. You can see yellow clothes and yellow flowers everywhere !", "Once upon a time, people in Peru prayed to the Sun God. They believed the sun brought warmth and helped crops grow, so the Sun God stood for life and a good harvest. And yellow looks like the sun, so people believe it brings money, happiness, and good luck in the new year."], "ch": true}, {"id": "ireland", "country": "Ireland", "sub": "Banging Bread on the Walls", "color": "#10bb82", "cap": "Cork, Ireland : A family is banging bread on the door at midnight.", "tips": [["bang", "v.", "敲打"], ["wall", "n.", "牆壁"], ["spirit", "n.", "靈魂"], ["hunger", "n.", "飢餓"], ["plenty of", "phr.", "很多的"]], "q": "Why do people in Ireland bang bread on the wall ?", "body": ["On New Year’s Eve, some families in Ireland do something funny. They take an old loaf of Christmas bread and bang it on the walls and doors of their house !", "Why do they use bread ? Long ago, many families in Ireland were poor, and bread was their most important food. People believed the bread could chase bad luck and bad spirits out of the home. They also said, “Hunger out, plenty in ! ” It means the family will have plenty of food in the new year."], "ch": true}, {"id": "mexico", "country": "Mexico", "sub": "Walking with an Empty Suitcase", "color": "#ff914d", "cap": "Mexico City, Mexico : People are walking around with empty suitcases.", "tips": [["empty", "adj.", "空的"], ["suitcase", "n.", "行李箱"], ["ready", "adj.", "準備好的"], ["travel", "v.", "旅行"]], "q": "What does an empty suitcase mean to people in Mexico ?", "body": ["At midnight on New Year’s Eve, some people in Mexico take an empty suitcase and walk around their house or the street. It looks funny, but it has a meaning !", "People believe an empty suitcase means “ready to go,” so they may travel in the new year. The farther they walk, the better their chance to travel !"], "ch": false}, {"id": "korea", "country": "Korea", "sub": "Fall Asleep and Your Eyebrows Turn White !", "color": "#992e2e", "cap": "Seoul, South Korea : A family is staying up together with candles lit all over the house.", "tips": [["awake", "adj.", "醒著的"], ["fall asleep", "phr.", "睡著"], ["eyebrow", "n.", "眉毛"], ["candle", "n.", "蠟燭"]], "q": "What did the light of the candles keep away ?", "body": ["In Korea, on the night before Lunar New Year, kids try to stay awake all night because their grandparents say, “If you fall asleep, your eyebrows will turn white ! ”", "Why do they say that ? A long time ago, families put candles all over the house on this night. They believed the light kept bad luck away. But someone needed to watch the candles, so the whole family stayed up together to take care of the candles and welcome the new year !"], "ch": false}, {"id": "greece", "country": "Greece", "sub": "Smashing a Pomegranate at the Door", "color": "#0097b2", "cap": "Athens, Greece : A family is smashing a pomegranate at the front door.", "tips": [["pomegranate", "n.", "石榴"], ["smash", "v.", "摔碎"], ["seed", "n.", "種子"], ["health", "n.", "健康"], ["prosperity", "n.", "興旺"]], "q": "What do the seeds on the ground mean to people in Greece ?", "body": ["In Greece, many families hang a pomegranate above the door at Christmas. At midnight on New Year’s Eve, someone smashes the pomegranate on the door or the floor, and red seeds fly everywhere !", "In old Greek stories, the pomegranate stands for life and good luck. When people see the seeds all over the ground, they believe it means luck, health, and prosperity. The more seeds there are, the luckier they will be !"], "ch": false}, {"id": "uk", "country": "The UK", "sub": "The First Visitor of the Year", "color": "#00bf63", "cap": "Edinburgh, Scotland : The first visitor is bringing gifts to a friend’s home.", "tips": [["visitor", "n.", "訪客"], ["dark", "adj.", "深色的"], ["gift", "n.", "禮物"], ["coal", "n.", "煤炭"]], "q": "Who is the best first visitor in Scotland ?", "body": ["In Scotland, people care a lot about the first visitor after midnight. They call this “first-footing.” They believe the first visitor decides if the home will have good or bad luck in the new year. The best first visitor is a tall man with dark hair, and he needs to bring gifts like coal, cookies, and coins.", "Long ago, Vikings with light hair came to Scotland and caused trouble, so a man with dark hair was not a Viking. A tall man also looks healthy and strong. So a tall man with dark hair means good luck !"], "ch": false}, {"id": "philippines", "country": "The Philippines", "sub": "Jump at Midnight to Grow Taller !", "color": "#004aad", "cap": "Manila, the Philippines : Children are jumping as high as they can at midnight.", "body": ["In the Philippines, children jump as high as they can at midnight on New Year’s Eve.", "When the clock strikes twelve, kids all over the country jump up and down again and again ! Grandparents believe jumping at midnight can help children grow taller in the new year. Many adults jump, too, and everyone laughs together."], "tips": [["jump", "v.", "跳"], ["high", "adv.", "高高地"], ["grow", "v.", "長大"], ["taller", "adj.", "更高的（tall 的比較級）"], ["adult", "n.", "大人"]], "q": "What does jumping at midnight mean to people in the Philippines ?", "ch": false}];
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d } catch { return d } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)) } catch {} } };
+const hot = window.claude?.hot;
+let answers = store.get('nye-answers', {});
+
+const special = { 'pass away': 'pass(?:ed|es)? away', 'fall asleep': 'fall(?:s)? asleep', 'there is / are': 'there (?:is|are)', 'copied': 'copied', 'ring': 'ring(?:s|ing)?' };
+function mark(text, tips) {
+  if (!tips.length) return esc(text);
+  const list = tips.map((t, i) => [special[t[0]] || t[0].replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?:s|es|ed|d|ing)?', i]).sort((a, b) => b[0].length - a[0].length);
+  const re = new RegExp('\\b(' + list.map(l => l[0]).join('|') + ')\\b', 'gi');
+  return text.split(re).map((seg, k) => {
+    if (k % 2 === 0) return esc(seg);
+    const hit = list.find(l => new RegExp('^(?:' + l[0] + ')$', 'i').test(seg));
+    return `<button class="w" data-t="${hit[1]}">${esc(seg)}</button>`;
+  }).join('');
+}
+const no = i => String(i + 1).padStart(3, '0');
+
+
+
+$('#list').innerHTML = C.map((c, i) => `
+<article class="item" id="${c.id}" data-i="${i}"><div class="card">
+  <div class="face${c.ch ? ' rb' : ''}">${c.ch ? '<span class="ribbon">Challenge</span>' : ''}
+    <div class="strip"><span>Vol.01 No.006</span><span>New Year's Eve Around the World !</span><span>31 December 2026</span></div>
+    <h2 class="ttl">${`<b style="color:${c.color}">${esc(c.country)}</b> - ${esc(c.sub)}`}</h2>
+    <div class="rule"></div>
+    <div class="grid">
+      <figure class="fig"><img src="imgc/${c.id}.webp" width="720" height="720" alt="${esc(c.cap)}" loading="${i < 2 ? 'eager' : 'lazy'}"><figcaption>${esc(c.cap)}</figcaption></figure>
+      <div class="txt">${c.body.map(b => `<p>${mark(b, c.tips)}</p>`).join('')}</div>
+    </div>
+    ${c.ch ? '<div class="acts"><button class="btn dark" data-flip>Challenge Time !</button></div>' : ''}
+  </div>
+  ${c.ch ? `<div class="face bk">
+    <div class="strip"><span>Vol.01 No.006</span><span>Challenge</span><span>31 December 2026</span></div>
+    <h2 class="ch">Challenge Time !</h2>
+    <p class="q">${esc(c.q)}</p>
+    <div class="acts"><button class="btn" data-flip>‹ Back</button></div>
+  </div>` : ''}
+</div></article>`).join('');
+
+/* reveal on scroll + active chip */
+const reveal = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); reveal.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+const spy = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  }), { rootMargin: '-45% 0px -50% 0px' });
+document.querySelectorAll('.item').forEach(el => { reveal.observe(el); spy.observe(el); });
+
+/* popover + speech */
+const pop = $('#pop');
+function say(text) { try { const u = new SpeechSynthesisUtterance(text); u.lang = 'en-US'; u.rate = .85; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch {} }
+function showPop(el, t) {
+  pop.innerHTML = `<div><span class="en">${esc(t[0])}</span>${t[1] ? `<span class="pos">${esc(t[1])}</span>` : ''}</div><div class="mean">${esc(t[2])}</div>`;
+  pop.classList.add('on');
+  const r = el.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight;
+  pop.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width / 2 - w / 2)) + 'px';
+  pop.style.top = (r.top - h - 10 > 8 ? r.top - h - 10 : r.bottom + 10) + 'px';
+}
+const hidePop = () => pop.classList.remove('on');
+addEventListener('scroll', hidePop, { passive: true });
+
+$('#list').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const c = C[+b.closest('.item').dataset.i];
+  if (b.dataset.t !== undefined) { e.stopPropagation(); return showPop(b, c.tips[b.dataset.t]); }
+  if (b.hasAttribute('data-flip')) { hidePop(); return b.closest('.card').classList.toggle('flipped'); }
+});
+$('#list').addEventListener('input', e => {
+  if (!e.target.dataset.id) return;
+  answers[e.target.dataset.id] = e.target.value; store.set('nye-answers', answers);
+  hot?.snapshot?.(() => ({ answers }));
+});
+document.addEventListener('click', e => { if (!e.target.closest('#pop,.w,.chip')) hidePop(); });
+addEventListener('keydown', e => { if (e.key === 'Escape') hidePop(); });
+
+function start(d) {
+  if (d?.answers) { answers = { ...answers, ...d.answers }; for (const [id, v] of Object.entries(answers)) { const t = document.getElementById('ans-' + id); if (t) t.value = v; } }
+}
+hot?.ready ? hot.ready(start) : start(hot?.data ?? {});
+
+/* fireworks over Taipei 101 */
+const cv = $('#fw'), cx = cv.getContext('2d'); let parts = [], W = 0, H = 0;
+const ro = new ResizeObserver(() => { W = cv.width = cv.clientWidth * devicePixelRatio; H = cv.height = cv.clientHeight * devicePixelRatio; });
+ro.observe(cv);
+const cols = ['#f4c14d', '#ff7a6b', '#ffffff', '#7fe0d0', '#c99bff'];
+function burst(x, y) {
+  const col = cols[Math.random() * cols.length | 0], n = 80;
+  for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2, v = (2 + Math.random() * 2.6) * devicePixelRatio; parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1, col }); }
+}
+function loop() {
+  cx.globalCompositeOperation = 'destination-out'; cx.fillStyle = 'rgba(0,0,0,.2)'; cx.fillRect(0, 0, W, H);
+  cx.globalCompositeOperation = 'lighter';
+  parts = parts.filter(p => p.life > 0);
+  for (const p of parts) { p.x += p.vx; p.y += p.vy; p.vy += .035 * devicePixelRatio; p.vx *= .985; p.vy *= .985; p.life -= .012; cx.globalAlpha = Math.max(p.life, 0); cx.fillStyle = p.col; cx.beginPath(); cx.arc(p.x, p.y, 1.9 * devicePixelRatio, 0, 7); cx.fill(); }
+  cx.globalAlpha = 1; requestAnimationFrame(loop);
+}
+if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
+  loop();
+  setInterval(() => { if (document.visibilityState === 'visible' && W && scrollY < innerHeight) burst(W * (.45 + Math.random() * .5), H * (.08 + Math.random() * .35)); }, 1300);
+  $('.hero').addEventListener('click', e => { const r = cv.getBoundingClientRect(); burst((e.clientX - r.left) * devicePixelRatio, (e.clientY - r.top) * devicePixelRatio); });
+}
+}
+</script>
+</body>
+</html>
